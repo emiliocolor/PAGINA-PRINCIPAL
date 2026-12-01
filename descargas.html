@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EmilioColor Worker Data Service</title>
+  <!-- Font Awesome para el icono de descarga -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: #e6e6e6;
+      display: flex;
+      min-height: 100vh;
+      color: #1e1e1e;
+    }
+
+    /* ----- SIDEBAR (gris oscuro) ----- */
+    .sidebar {
+      width: 270px;
+      background: #2d2d2d;
+      color: #dbdbdb;
+      display: flex;
+      flex-direction: column;
+      padding: 28px 16px;
+      box-shadow: 2px 0 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Logo con enlace */
+    .sidebar-logo {
+      display: block;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .sidebar-logo:hover {
+      opacity: 0.8;
+    }
+
+    .sidebar-logo img {
+      width: 100%;
+      max-width: 200px;
+      height: auto;
+      display: block;
+      filter: grayscale(1) brightness(0.95); /* escala de grises coherente */
+    }
+
+    .sidebar .section-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: none; /* <-- cambiado: ya no está en mayúsculas */
+      letter-spacing: 1.2px;
+      color: #9a9a9a;
+      margin: 16px 0 10px 8px;
+    }
+
+    .sidebar-item {
+      background: #3b3b3b;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.2s;
+      cursor: default;
+    }
+
+    .sidebar-item.active {
+      background: #4d4d4d;
+    }
+
+    .sidebar-item .icon {
+      font-size: 1.2rem;
+      filter: grayscale(1) brightness(0.9);
+    }
+
+    .sidebar-item span {
+      font-size: 0.95rem;
+      color: #e0e0e0;
+    }
+
+    /* ----- CONTENIDO PRINCIPAL ----- */
+    .main {
+      flex: 1;
+      padding: 32px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 300;
+      color: #1e1e1e;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 0.95rem;
+      color: #5a5a5a;
+    }
+
+    /* ----- SECCIÓN DESCARGA DE CONTENIDO ----- */
+    .download-section {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 28px 30px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      border: 1px solid #d0d0d0;
+    }
+
+    .download-section h2 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #2a2a2a;
+      margin-bottom: 6px;
+    }
+
+    .download-section .sub {
+      color: #6b6b6b;
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+
+    /* tarjeta única de programa */
+    .program-card {
+      background: #f4f4f4;
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      border: 1px solid #cfcfcf;
+      transition: background 0.15s;
+    }
+
+    .program-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .program-icon {
+      background: #d9d9d9;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      filter: grayscale(1);
+      color: #3b3b3b;
+    }
+
+    .program-text h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #2e2e2e;
+    }
+
+    .program-text p {
+      font-size: 0.85rem;
+      color: #6a6a6a;
+      margin-top: 4px;
+    }
+
+    .btn-download {
+      background: #1a65fd;
+      border: none;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 12px 28px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      border: 1px solid #4b4b4b;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-download:hover {
+      background: #3d3d3d;
+    }
+
+    .btn-download:active {
+      transform: scale(0.97);
+    }
+
+    .btn-download i {
+      font-size: 1rem;
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 680px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        padding: 20px;
+      }
+      .sidebar-logo img {
+        max-width: 180px;
+        margin: 0 auto;
+      }
+      .main {
+        padding: 24px 20px;
+      }
+      .program-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .btn-download {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <!-- Logo enlazado a proyectos.emiliocolor.com -->
+    <a href="https://proyectos.emiliocolor.com" class="sidebar-logo" target="_blank" rel="noopener noreferrer">
+      <img src="https://emiliocolor.com/img-logos/logo_transparente_alargado.png" alt="Emiliocolor">
+    </a>
+
+    <div class="section-title">Opciones</div>
+
+    <!-- Sección de descarga de contenido en sidebar -->
+    <div class="sidebar-item active">
+      <span class="icon">📥</span>
+      <span>Descarga de contenido</span>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main">
+    <div class="header">
+      <h1>EmilioColor Worker Data Service</h1>
+      <p>Plataforma de distribución de herramientas y programas internos.</p>
+    </div>
+
+    <!-- SECCIÓN DESCARGA DE CONTENIDO (única) -->
+    <div class="download-section">
+      <h2>📥 Descarga de contenido</h2>
+      <div class="sub">Programas disponibles para descargar</div>
+
+      <!-- ÚNICO PROGRAMA: Evan Exportadora de Aguacate -->
+      <div class="program-card">
+        <div class="program-info">
+          <div class="program-icon">🥑</div>
+          <div class="program-text">
+            <h3>Evan Exportadora de Aguacate</h3>
+            <p>Calculadora de empaques y precios para exportación · archivo HTML</p>
+          </div>
+        </div>
+        <!-- Botón con icono Font Awesome -->
+        <button class="btn-download" onclick="descargarAguacate()">
+          <i class="fas fa-download"></i> Descargar
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // ============================================================
+    // FUNCIÓN QUE GENERA Y DESCARGA EL ARCHIVO HTML DEL PROGRAMA
+    // "Evan Exportadora de Aguacate" (código completo embebido)
+    // ============================================================
+    function descargarAguacate() {
+      const htmlContent = `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exportadora de Aguacate - Michoacán</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f2f8ef;
+    color: #1d2b1a;
+    padding: 24px;
+  }
+  .contenedor {
+    max-width: 760px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 6px 22px rgba(34, 84, 28, 0.15);
+    padding: 28px 30px;
+  }
+  h1 { color: #2e7d32; font-size: 1.6rem; margin-bottom: 6px; }
+  .subtitulo { color: #55704f; font-size: 0.98rem; margin-bottom: 18px; }
+  .tarjeta {
+    background: #f1f8ee;
+    border: 1px solid #cfe6c8;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+  }
+  .tarjeta h2 { font-size: 1.05rem; color: #2e7d32; margin-bottom: 10px; }
+  .tarjeta ol { margin-left: 20px; line-height: 1.6; font-size: 0.95rem; }
+  .equivalencias { font-size: 0.92rem; line-height: 1.7; }
+  .equivalencias b { color: #1b5e20; }
+  button {
+    background: #2e7d32;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 22px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: block;
+    margin: 0 auto 18px;
+  }
+  button:hover { background: #256629; }
+</style>
+</head>
+<body>
+<div class="contenedor">
+  <h1>Exportadora de Aguacate — Michoacán</h1>
+  <p class="subtitulo">Programa para calcular los empaques en libras y el precio en dólares para exportar a Estados Unidos.</p>
+
+  <div class="tarjeta">
+    <h2>Algoritmo (pasos para resolver el problema)</h2>
+    <ol>
+      <li>Pedir la producción de aguacate en <b>kilos (kg)</b>.</li>
+      <li>Pedir el valor total de la producción en <b>pesos mexicanos (MXN)</b>.</li>
+      <li>Pedir el <b>tipo de cambio</b> (pesos que equivalen a 1 dólar).</li>
+      <li>Convertir los kilos a <b>libras</b> (1 kg = 2.20462 lb).</li>
+      <li>Calcular el <b>número de paquetes</b> (cada paquete es de 1 libra).</li>
+      <li>Convertir el total a dólares y calcular el <b>costo de cada paquete</b> (con 2 decimales).</li>
+      <li>Con una estructura <b>if</b>: si la producción es mayor o igual a 100 kg, se requiere contratar personal; si es menor, se trabaja con el mismo personal.</li>
+      <li>Mostrar los cálculos en una <b>alerta</b>.</li>
+    </ol>
+  </div>
+
+  <div class="tarjeta equivalencias">
+    <b>Equivalencias usadas:</b><br>
+    1 kilogramo (kg) = 2.20462 libras (lb)&nbsp;&nbsp;|&nbsp;&nbsp;1 libra = 0.453592 kg<br>
+    El dólar se convierte con el tipo de cambio capturado (pesos por dólar).
+  </div>
+
+  <button onclick="calcular()">Calcular empaques y precios</button>
+</div>
+
+<script>
+let kilos, totalPesos, tipoCambio, libras, paquetes, totalUSD, costoPaqueteUSD;
+
+function calcular() {
+  kilos = parseFloat(prompt("Ingresa la producción de aguacate en kilogramos (kg):"));
+  totalPesos = parseFloat(prompt("Ingresa el valor total de la producción en pesos mexicanos (MXN):"));
+  tipoCambio = parseFloat(prompt("Ingresa el tipo de cambio (pesos por 1 dólar). Ejemplo: 17.50", "17.50"));
+
+  if (isNaN(kilos) || isNaN(totalPesos) || isNaN(tipoCambio) || kilos < 0 || totalPesos < 0 || tipoCambio <= 0) {
+    alert("Debes ingresar números válidos. El tipo de cambio debe ser mayor que 0.");
+    return;
+  }
+
+  libras = kilos * 2.20462;
+  paquetes = Math.ceil(libras);
+  if (paquetes < 1) { paquetes = 0; }
+
+  totalUSD = totalPesos / tipoCambio;
+  costoPaqueteUSD = paquetes > 0 ? totalUSD / paquetes : 0;
+
+  let mensajePersonal;
+  if (kilos >= 100) {
+    mensajePersonal = "Se requiere contratar personal.";
+  } else {
+    mensajePersonal = "Se trabaja con el mismo personal.";
+  }
+
+  alert(
+    "RESULTADOS DE LA EXPORTACIÓN\\n\\n" +
+    "Producción: " + kilos + " kg  (= " + libras.toFixed(2) + " libras)\\n" +
+    "Número de paquetes en libras: " + paquetes + " paquete(s) de 1 lb\\n" +
+    "Costo de cada paquete en dólares: $" + costoPaqueteUSD.toFixed(2) + " USD\\n" +
+    "Valor total en dólares: $" + totalUSD.toFixed(2) + " USD\\n" +
+    "Personal: " + mensajePersonal
+  );
+}
+<\/script>
+</body>
+</html>`;
+
+      const blob = new Blob([htmlContent], { type: 'text/html' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'exportadora-aguacate.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
