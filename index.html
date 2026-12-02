@@ -15,6 +15,9 @@
     <!-- ===== TÍTULO ESTRATÉGICO ===== -->
     <title>EmilioColor · Transporte, Software y Papelería | Grupo Comercial</title>
     
+    <!-- ===== META DESCRIPTION ===== -->
+    <meta name="description" content="Grupo comercial con 45+ años de experiencia en transporte, software y papelería. Únicas redes oficiales: WhatsApp, Instagram y correo electrónico." />
+    
     <!-- ===== FAVICONS ===== -->
     <link rel="icon" type="image/png" href="https://emiliocolor.com/img-logos/favicon.png" />
     <link rel="apple-touch-icon" href="https://emiliocolor.com/img-logos/favicon.png" />
@@ -23,7 +26,7 @@
     <!-- ===== OPEN GRAPH (OG) ===== -->
     <meta property="og:site_name" content="EmilioColor" />
     <meta property="og:title" content="EmilioColor · Transporte, Software y Papelería | Grupo Comercial" />
-    <meta property="og:description" content="Grupo comercial con 45+ años de experiencia en transporte, desarrollo de software y suministros de oficina y papelería. Innovación y confianza para tu negocio." />
+    <meta property="og:description" content="Grupo comercial con 45+ años de experiencia en transporte, software y papelería. Únicas redes oficiales: WhatsApp, Instagram y correo electrónico." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://emiliocolor.com/" />
     <meta property="og:locale" content="es_MX" />
@@ -36,7 +39,7 @@
     <meta name="twitter:site" content="@EmilioColor" />
     <meta name="twitter:creator" content="@EmilioColor" />
     <meta name="twitter:title" content="EmilioColor · Transporte, Software y Papelería | Grupo Comercial" />
-    <meta name="twitter:description" content="Grupo comercial con 45+ años de experiencia en transporte, desarrollo de software y suministros de oficina y papelería. Innovación y confianza para tu negocio." />
+    <meta name="twitter:description" content="Grupo comercial con 45+ años de experiencia en transporte, software y papelería. Únicas redes oficiales: WhatsApp, Instagram y correo electrónico." />
     <meta name="twitter:image" content="https://emiliocolor.com/img-logos/og-image.jpg" />
     
     <!-- ===== SCHEMA.ORG (Organization) ===== -->
@@ -47,21 +50,47 @@
         "name": "EmilioColor",
         "url": "https://emiliocolor.com",
         "logo": "https://emiliocolor.com/img-logos/logo_azul_alargado.png",
-        "description": "Grupo comercial especializado en transporte, desarrollo de software y suministros de papelería y oficina.",
+        "description": "Grupo comercial especializado en transporte, desarrollo de software y suministros de papelería y oficina. Únicas redes oficiales: WhatsApp, Instagram y correo electrónico.",
         "address": {
             "@type": "PostalAddress",
             "addressCountry": "MX",
             "addressRegion": "Ciudad de México"
         },
-        "contactPoint": {
-            "@type": "ContactPoint",
-            "contactType": "customer service",
-            "telephone": "+52-56-5533-3139",
-            "availableLanguage": ["Spanish", "English"]
-        },
+        "contactPoint": [
+            {
+                "@type": "ContactPoint",
+                "contactType": "customer service",
+                "telephone": "+52-56-5533-3139",
+                "areaServed": "MX",
+                "availableLanguage": ["Spanish", "English"],
+                "url": "https://wa.me/525655333139"
+            },
+            {
+                "@type": "ContactPoint",
+                "contactType": "customer service",
+                "email": "contacto@emiliocolor.com",
+                "areaServed": "MX",
+                "availableLanguage": ["Spanish", "English"]
+            }
+        ],
         "sameAs": [
-            "https://www.facebook.com/people/Inkspire-EmilioColor/pfbid0xr8rANSrfc6dYWJLWFZYb9mKNLc6d8P66f6pSeQGzksXCWEfps2AsQY22WWnJruyl/",
             "https://www.instagram.com/emiliocolorcom/"
+        ]
+    }
+    </script>
+
+    <!-- ===== SCHEMA.ORG (WebPage) ===== -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "EmilioColor · Transporte, Software y Papelería",
+        "url": "https://emiliocolor.com/",
+        "description": "Únicas redes oficiales de EmilioColor: WhatsApp, Instagram y correo electrónico.",
+        "significantLink": [
+            "https://wa.me/525655333139",
+            "https://www.instagram.com/emiliocolorcom/",
+            "mailto:contacto@emiliocolor.com"
         ]
     }
     </script>
@@ -105,7 +134,7 @@
             background-color: var(--bg-primary);
             color: var(--text-dark);
             line-height: 1.6;
-            padding-top: 70px; /* espacio para header fijo */
+            padding-top: 70px;
         }
 
         a {
@@ -277,6 +306,7 @@
             gap: 14px;
         }
 
+        /* ===== BOTONES CON ANIMACIÓN UNIFICADA ===== */
         .btn-primary {
             background: var(--blue-primary);
             color: #fff;
@@ -290,13 +320,23 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            box-shadow: 0 4px 14px rgba(29, 78, 216, 0.3);
+            box-shadow: 0 4px 14px rgba(14, 66, 238, 0.25);
+            font-family: var(--font);
         }
 
         .btn-primary:hover {
             background: #1E3A8A;
             transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(29, 78, 216, 0.4);
+            box-shadow: 0 8px 24px rgba(14, 66, 238, 0.35);
+        }
+
+        .btn-primary i {
+            font-size: 0.9rem;
+            transition: transform 0.3s;
+        }
+
+        .btn-primary:hover i {
+            transform: translateX(4px);
         }
 
         .btn-secondary {
@@ -311,11 +351,24 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
+            font-family: var(--font);
         }
 
         .btn-secondary:hover {
             border-color: var(--blue-primary);
             background: var(--blue-soft);
+            color: var(--blue-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(14, 66, 238, 0.12);
+        }
+
+        .btn-secondary i {
+            font-size: 0.9rem;
+            transition: transform 0.3s;
+        }
+
+        .btn-secondary:hover i {
+            transform: translateX(4px);
         }
 
         .hero-services {
@@ -570,7 +623,7 @@
         }
 
         /* ============================================
-           MARCAS + VALOR PERCIBIDO (sección unificada)
+           MARCAS + VALOR PERCIBIDO
            ============================================ */
         .brands-value {
             padding: 80px 0;
@@ -578,7 +631,6 @@
             border-bottom: 1px solid var(--border-light);
         }
 
-        /* Franja del grupo matriz */
         .group-strip {
             display: flex;
             align-items: center;
@@ -631,7 +683,6 @@
             align-items: stretch;
         }
 
-        /* ===== TARJETA DE MARCA (SIN ANIMACIONES) ===== */
         .bv-card {
             position: relative;
             display: flex;
@@ -763,159 +814,6 @@
         }
 
         /* ============================================
-           PREGUNTAS FRECUENTES (FAQ)
-           ============================================ */
-        .faq-block {
-            margin-top: 70px;
-            padding-top: 60px;
-            border-top: 1px solid var(--border-light);
-        }
-
-        .faq-block .section-header {
-            margin-bottom: 36px;
-        }
-
-        .faq-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 28px;
-        }
-
-        .faq-brand {
-            background: var(--bg-white);
-            border: 1px solid var(--border-light);
-            border-radius: 20px;
-            padding: 26px 24px 8px;
-            box-shadow: var(--shadow-sm);
-            transition: 0.3s;
-        }
-
-        .faq-brand:hover {
-            box-shadow: var(--shadow-md);
-        }
-
-        .faq-brand-head {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid var(--border-light);
-        }
-
-        .faq-brand-icon {
-            width: 46px;
-            height: 46px;
-            border-radius: 14px;
-            background: var(--blue-soft);
-            color: var(--blue-primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.15rem;
-            flex-shrink: 0;
-        }
-
-        .faq-brand-head h3 {
-            font-size: 1.15rem;
-            font-weight: 700;
-            margin: 0;
-            color: var(--text-dark);
-        }
-
-        .faq-brand-head span {
-            display: block;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-        }
-
-        .faq-item {
-            border-bottom: 1px solid var(--border-light);
-        }
-
-        .faq-item:last-child {
-            border-bottom: none;
-        }
-
-        .faq-question {
-            width: 100%;
-            background: none;
-            border: none;
-            padding: 16px 0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            text-align: left;
-            font-family: var(--font);
-            font-size: 0.97rem;
-            font-weight: 600;
-            color: var(--text-dark);
-            cursor: pointer;
-            transition: 0.25s;
-        }
-
-        .faq-question:hover {
-            color: var(--blue-primary);
-        }
-
-        .faq-question i {
-            color: var(--blue-primary);
-            font-size: 0.8rem;
-            flex-shrink: 0;
-            transition: transform 0.3s;
-        }
-
-        .faq-item.open .faq-question {
-            color: var(--blue-primary);
-        }
-
-        .faq-item.open .faq-question i {
-            transform: rotate(180deg);
-        }
-
-        .faq-answer {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.35s ease;
-        }
-
-        /* Usamos padding en lugar de margin para que scrollHeight
-           siempre contemple el espacio inferior y no se corte el texto */
-        .faq-answer p {
-            margin: 0;
-            padding-bottom: 16px;
-            font-size: 0.92rem;
-            color: var(--text-muted);
-        }
-
-        .faq-answer a {
-            color: var(--blue-primary);
-            font-weight: 600;
-        }
-
-        .faq-trust {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            margin-top: 28px;
-            padding: 18px 24px;
-            background: var(--bg-white);
-            border: 1px solid var(--border-light);
-            border-radius: 14px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .faq-trust p {
-            margin: 0;
-            font-size: 0.92rem;
-            color: var(--text-muted);
-        }
-
-        .faq-trust .btn-primary {
-            margin-top: 14px;
-        }
-
-        /* ============================================
            INFORMACIÓN ADICIONAL
            ============================================ */
         .info-adicional {
@@ -981,6 +879,7 @@
             color: var(--blue-primary);
             font-size: 1rem;
             margin-bottom: 0;
+            transition: transform 0.3s;
         }
         .info-card .btn-service:hover {
             border-color: var(--blue-primary);
@@ -988,6 +887,9 @@
             color: var(--blue-primary);
             transform: translateY(-2px);
             box-shadow: var(--shadow-sm);
+        }
+        .info-card .btn-service:hover i {
+            transform: translateX(4px);
         }
 
         .verificador-simple {
@@ -1091,6 +993,45 @@
         }
 
         /* ============================================
+           COMPROMISO DE SEGURIDAD
+           ============================================ */
+        .security-commitment {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 48px;
+            padding: 24px 28px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            box-shadow: var(--shadow-sm);
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .security-commitment > i {
+            font-size: 2.2rem;
+            color: var(--blue-primary);
+            flex-shrink: 0;
+        }
+
+        .security-commitment p {
+            margin: 0 0 12px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .security-commitment strong {
+            color: var(--text-dark);
+        }
+
+        .security-commitment .btn-primary {
+            padding: 10px 24px;
+            font-size: 0.9rem;
+        }
+
+        /* ============================================
            CONTACTO
            ============================================ */
         .contact {
@@ -1169,6 +1110,7 @@
 
         .btn-service i {
             color: var(--blue-primary);
+            transition: transform 0.3s;
         }
 
         .btn-service:hover {
@@ -1179,9 +1121,13 @@
             box-shadow: var(--shadow-sm);
         }
 
+        .btn-service:hover i {
+            transform: translateX(4px);
+        }
+
         .contact-form input,
         .contact-form textarea,
-        .contact-form .checkbox-group {
+        .contact-form select {
             width: 100%;
             padding: 14px 18px;
             margin-bottom: 16px;
@@ -1191,13 +1137,15 @@
             color: var(--text-dark);
             font-family: var(--font);
             transition: 0.3s;
+            font-size: 0.95rem;
         }
 
         .contact-form input:focus,
-        .contact-form textarea:focus {
+        .contact-form textarea:focus,
+        .contact-form select:focus {
             outline: none;
             border-color: var(--blue-primary);
-            box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+            box-shadow: 0 0 0 3px rgba(14, 66, 238, 0.1);
         }
 
         .contact-form textarea {
@@ -1205,39 +1153,23 @@
             resize: vertical;
         }
 
-        .contact-form .checkbox-group {
-            background: var(--bg-primary);
-            border: 1px solid var(--border-light);
-            border-radius: 12px;
-            padding: 14px 18px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px 24px;
-            margin-bottom: 16px;
-        }
-
-        .contact-form .checkbox-group label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.95rem;
-            color: var(--text-dark);
+        .contact-form select {
             cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 18px;
+            padding-right: 44px;
         }
 
-        .contact-form .checkbox-group input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
-            accent-color: var(--blue-primary);
-            cursor: pointer;
-            margin: 0;
-            flex-shrink: 0;
-        }
-
+        /* Botón Enviar mensaje: ancho del texto y centrado */
         .contact-form .btn-primary {
-            width: 100%;
+            width: fit-content;
+            display: inline-flex;
             justify-content: center;
             border-radius: 30px;
+            margin: 4px auto 0;
         }
 
         /* ============================================
@@ -1261,6 +1193,10 @@
             font-size: 0.9rem;
             margin-top: 8px;
             max-width: 300px;
+        }
+
+        .footer-brand p strong {
+            color: var(--text-dark);
         }
 
         .footer-col h5 {
@@ -1307,7 +1243,7 @@
         }
 
         /* ============================================
-           BOTONES FLOTANTES (WhatsApp y Correo)
+           BOTONES FLOTANTES
            ============================================ */
         .floating-buttons {
             position: fixed;
@@ -1579,21 +1515,13 @@
                 grid-template-columns: 1fr;
                 gap: 40px;
             }
-            .contact-form .checkbox-group {
-                flex-direction: column;
-                gap: 10px;
-                align-items: flex-start;
-            }
             .escala-lista {
                 grid-template-columns: 1fr;
             }
-            .faq-grid {
-                grid-template-columns: 1fr;
-            }
-            .faq-trust {
+            .security-commitment {
                 flex-direction: column;
-                align-items: flex-start;
-                text-align: left;
+                text-align: center;
+                padding: 20px;
             }
             .cookie-banner {
                 flex-direction: column;
@@ -1636,6 +1564,10 @@
             .hero-service-item .img-placeholder img {
                 object-fit: contain;
             }
+            /* En móvil el botón del formulario ocupa todo el ancho */
+            .contact-form .btn-primary {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -1667,7 +1599,6 @@
             <nav id="mainNav">
                 <a href="#about">Nosotros</a>
                 <a href="#ecosystem">Marcas</a>
-                <a href="#faq">Preguntas frecuentes</a>
                 <a href="#info-adicional">Info. Adicional</a>
                 <a href="#contact">Contacto</a>
                 <a href="clientes/inicio.html" class="btn-outline-header"><i class="fas fa-user"></i> Área Cliente</a>
@@ -1707,7 +1638,6 @@
             </div>
             <div class="hero-graphic">
                 <div class="hero-services">
-                    <!-- Transportes -->
                     <div class="hero-service-item">
                         <div class="service-icon">
                             <i class="fas fa-1"></i>
@@ -1721,7 +1651,6 @@
                         </div>
                     </div>
 
-                    <!-- Desarrollo de software -->
                     <div class="hero-service-item">
                         <div class="service-icon">
                             <i class="fas fa-2"></i>
@@ -1735,7 +1664,6 @@
                         </div>
                     </div>
 
-                    <!-- Suministros de papelería y oficina -->
                     <div class="hero-service-item">
                         <div class="service-icon">
                             <i class="fas fa-3"></i>
@@ -1812,7 +1740,7 @@
     </section>
 
     <!-- ============================================
-    MARCAS + VALOR PERCIBIDO (sección unificada)
+    MARCAS + VALOR PERCIBIDO
     ============================================ -->
     <section class="brands-value" id="ecosystem">
         <div class="container">
@@ -1821,7 +1749,6 @@
                 <p>Cadena de valor completa para tu empresa, respaldada por la confianza de nuestros clientes.</p>
             </div>
 
-            <!-- Grupo matriz -->
             <div class="group-strip">
                 <img src="img_marcas/emiliocolor_logo.png" alt="EmilioColor® - Grupo comercial" loading="lazy" />
                 <div class="group-strip-text">
@@ -1833,7 +1760,6 @@
 
             <div class="brand-value-grid" id="valor">
 
-                <!-- ===== InkSpire ===== -->
                 <article class="bv-card">
                     <div class="bv-logo">
                         <img src="img_marcas/inkspire_logo.png" alt="InkSpire™ - Papelería y suministros de oficina" loading="lazy" />
@@ -1860,7 +1786,6 @@
                     </div>
                 </article>
 
-                <!-- ===== AM-SHEV ===== -->
                 <article class="bv-card">
                     <div class="bv-logo">
                         <img src="img_marcas/am-shev_logo.png" alt="AM-SHEV™ - Compra y venta de camionetas de carga" loading="lazy" />
@@ -1887,7 +1812,6 @@
                     </div>
                 </article>
 
-                <!-- ===== ClassCloud ===== -->
                 <article class="bv-card">
                     <div class="bv-logo">
                         <img src="img_marcas/classcloud_logo.png" alt="ClassCloud℠ - Desarrollo de software a medida" loading="lazy" />
@@ -1915,236 +1839,6 @@
                 </article>
 
             </div>
-
-            <!-- ============================================
-                 PREGUNTAS FRECUENTES
-                 ============================================ -->
-            <div class="faq-block" id="faq">
-                <div class="section-header">
-                    <h2>Preguntas <span>frecuentes</span></h2>
-                    <p>Seguridad, legalidad y confianza: resolvemos las dudas más comunes sobre cada una de nuestras marcas.</p>
-                </div>
-
-                <div class="faq-grid">
-
-                    <!-- ===== EmilioColor ===== -->
-                    <div class="faq-brand">
-                        <div class="faq-brand-head">
-                            <div class="faq-brand-icon"><i class="fas fa-building"></i></div>
-                            <div>
-                                <h3>EmilioColor®</h3>
-                                <span>Grupo comercial</span>
-                            </div>
-                        </div>
-
-                        <div class="faq-item">
-                            <button class="faq-question" aria-expanded="false">
-                                ¿EmilioColor es una empresa segura?
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Sí. Somos un grupo comercial mexicano con operaciones desde 1981. Todas nuestras operaciones se realizan con facturación, contratos por escrito y comprobantes de pago emitidos a nombre de la empresa o a cuentas personales.</p>
-                            </div>
-                        </div>
-
-                        <div class="faq-item">
-                            <button class="faq-question" aria-expanded="false">
-                                ¿Cómo verifico que un empleado realmente trabaja en EmilioColor?
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Puedes consultar el <a href="#info-adicional">Verificador de Identificador</a> con el folio del colaborador. Además, cada integrante porta un listón de color según su nivel: azul (directores), rojo (equipo legal), negro (gerentes), amarillo (jefes de área), morado (supervisores) y café (todo el demás personal).</p>
-                            </div>
-                        </div>
-
-                        <div class="faq-item">
-                            <button class="faq-question" aria-expanded="false">
-                                ¿Qué hacen con mis datos personales?
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Se utilizan únicamente para atender tu solicitud y dar seguimiento comercial, conforme a nuestro Aviso de Privacidad. No vendemos ni compartimos tu información con terceros sin tu consentimiento.</p>
-                            </div>
-                        </div>
-
-                        <div class="faq-item">
-                            <button class="faq-question" aria-expanded="false">
-                                ¿Cómo evito un fraude o suplantación de identidad?
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Verifica que los correos provengan del dominio <strong>@emiliocolor.com</strong>, que el teléfono sea el oficial <strong>+52 (56) 5533 3139</strong> y que los pagos se realicen a cuentas de la empresa. Si detectas algo irregular, repórtalo a <a href="mailto:dep.juridico@emiliocolor.com">dep.juridico@emiliocolor.com</a>.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- ===== InkSpire ===== -->
-                    <div class="faq-brand">
-                        <div class="faq-brand-head">
-                            <div class="faq-brand-icon"><i class="fas fa-palette"></i></div>
-                            <div>
-                                <h3>InkSpire™</h3>
-                                <span>Papelería y suministros de oficina</span>
-                            </div>
-                        </div>
-
-                        <div class="faq-item">
-                            <button class="faq-question" aria-expanded="false">
-                                ¿Es seguro comprar en InkSpire™?
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Sí. InkSpire™ es una marca de EmilioColor®, respaldada por más de 45 años de trayectoria del grupo. Todas las compras se documentan con ticket o factura y se realizan únicamente por nuestros canales oficiales de atención.</p>
-                            </div>
-                        </div>
-
-                        <div class="faq-item">
-                            <button class="faq-question" aria-expanded="false">
-                                ¿Los productos son originales y tienen garantía?
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Trabajamos con proveedores y distribuidores autorizados. Cada producto cuenta con garantía por escrito y las solicitudes se atienden conforme a nuestra Política de garantías: acuse de recibo en un máximo de 72 horas y respuesta en otras 72 horas.</p>
-                            </div>
-                        </div>
-
-                        <div class="faq-item">
-                            <button class="faq-question" aria-expanded="false">
-                                ¿Emiten factura y aceptan pagos formales?
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Sí damos factura y aceptamos transferencia y efectivo en punto de venta (por ahora no aceptamos pagos con tarjeta). Todos los cobros se realizan a nombre de la empresa; nunca solicitamos depósitos a cuentas personales.</p>
-                            </div>
-                        </div>
-
-                        <div class="faq-item">
-                            <button class="faq-question" aria-expanded="false">
-                                ¿Puedo devolver o cambiar un producto?
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Sí, dentro del plazo y las condiciones establecidas en nuestra Política de garantías y devoluciones, presentando tu ticket o factura. Para iniciar el proceso escríbenos a <a href="mailto:dep.juridico@emiliocolor.com">dep.juridico@emiliocolor.com</a>.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- ===== AM-SHEV ===== -->
-                    <div class="faq-brand">
-                        <div class="faq-brand-head">
-                            <div class="faq-brand-icon"><i class="fas fa-truck"></i></div>
-                            <div>
-                                <h3>AM-SHEV™</h3>
-                                <span>Compra y venta de camionetas de carga</span>
-                            </div>
-                        </div>
-
-                        <div class="faq-item">
-                            <button class="faq-question" aria-expanded="false">
-                                ¿Es seguro comprar o vender mi camioneta con AM-SHEV™?
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Sí. Contamos con más de 45 años de experiencia en el sector. Cada operación (tanto con personas como con empresas) se formaliza con contrato de compraventa, factura y comprobantes de pago a nombre de la empresa, lo que te da certeza jurídica en todo momento.</p>
-                            </div>
-                        </div>
-
-                        <div class="faq-item">
-                            <button class="faq-question" aria-expanded="false">
-                                ¿Las unidades cuentan con documentación legal?
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Todas las unidades se comercializan con factura de origen, tarjeta de circulación y verificación vigente, y se entregan libres de adeudos, multas y reportes. Verificamos la situación legal de cada unidad antes de la entrega.</p>
-                            </div>
-                        </div>
-
-                        <div class="faq-item">
-                            <button class="faq-question" aria-expanded="false">
-                                ¿Puedo revisar la unidad con un mecánico de mi confianza?
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Sí. Puedes agendar una cita para realizar una revisión física y mecánica con tu propio especialista antes de cerrar la operación. Recomendamos siempre hacerlo para tu total tranquilidad.</p>
-                            </div>
-                        </div>
-
-                        <div class="faq-item">
-                            <button class="faq-question" aria-expanded="false">
-                                ¿Qué pasa si la unidad presenta adeudos o reporte de robo?
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>No comercializamos unidades con reporte de robo, adeudos o documentación irregular. Si después de la entrega se detectara alguna situación de este tipo, la cubrimos conforme al contrato y a nuestra garantía de documentación.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- ===== ClassCloud ===== -->
-                    <div class="faq-brand">
-                        <div class="faq-brand-head">
-                            <div class="faq-brand-icon"><i class="fas fa-laptop-code"></i></div>
-                            <div>
-                                <h3>ClassCloud℠</h3>
-                                <span>Desarrollo de software a medida</span>
-                            </div>
-                        </div>
-
-                        <div class="faq-item">
-                            <button class="faq-question" aria-expanded="false">
-                                ¿Es seguro contratar software con ClassCloud℠?
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Sí. Trabajamos con contrato, alcance y entregables definidos por escrito, acuerdos de confidencialidad (NDA) y ambientes de prueba antes de la puesta en producción. Nada se libera sin tu validación.</p>
-                            </div>
-                        </div>
-
-                        <div class="faq-item">
-                            <button class="faq-question" aria-expanded="false">
-                                ¿Quién es dueño del código y de la información?
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>El código y los datos son propiedad de tu institución conforme a lo establecido en el contrato (licencia de uso o cesión de derechos). No reutilizamos tu información ni la compartimos con terceros.</p>
-                            </div>
-                        </div>
-
-                        <div class="faq-item">
-                            <button class="faq-question" aria-expanded="false">
-                                ¿Cómo protegen los datos de mis alumnos, docentes o clientes?
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Aplicamos cifrado en tránsito y en reposo, control de accesos por roles, respaldos periódicos y buenas prácticas alineadas a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.</p>
-                            </div>
-                        </div>
-
-                        <div class="faq-item">
-                            <button class="faq-question" aria-expanded="false">
-                                ¿Qué pasa si algo falla después de la entrega?
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Cada proyecto incluye un periodo de garantía y soporte posterior a la entrega. Los errores atribuibles al desarrollo se corrigen sin costo; además ofrecemos planes de mantenimiento y evolución opcionales.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- Nota de confianza -->
-                <div class="faq-trust">
-                    <i class="fas fa-shield-alt"></i>
-                    <div>
-                        <p><strong>Compromiso de seguridad:</strong> ninguna de nuestras marcas solicita pagos con tarjeta para cantidades que superen los $199 pesos (los pagos con tarjeta solo están permitidos para cantidades pequeñas). Ante cualquier duda, verifica en el <a href="#info-adicional">Verificador de Identificador</a>.</p>
-                        <a href="https://wa.me/525655333139?text=Hola,%20quiero%20generar%20un%20reporte%20o%20aclarar%20una%20duda" target="_blank" class="btn-primary">
-                            <i class="fab fa-whatsapp"></i> Generar reporte
-                        </a>
-                    </div>
-                </div>
-            </div>
-
         </div>
     </section>
 
@@ -2181,7 +1875,6 @@
                         </div>
                     </div>
 
-                    <!-- Escala de colores -->
                     <div class="escala-colores">
                         <div class="escala-header">
                             <div>
@@ -2276,6 +1969,27 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Compromiso de seguridad -->
+            <div class="security-commitment">
+                <i class="fas fa-shield-alt"></i>
+                <div>
+                    <p>
+                        <strong>Compromiso de seguridad:</strong>
+                        Todo nuestro personal debe portar su credencial de identificación en un lugar visible y, cuando un cliente o autoridad lo solicite, proporcionar su ID para verificar su identidad directamente en nuestra plataforma oficial de
+                        <a href="#info-adicional" style="color: var(--blue-primary); font-weight: 600;">Verificación de Identidad</a>.
+                        Si detectas alguna irregularidad, puedes generar un reporte a través de:
+                    </p>
+
+                    <a href="https://wa.me/525655333139?text=Hola,%20quiero%20generar%20un%20reporte%20por%20una%20posible%20irregularidad."
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-primary">
+                        <i class="fab fa-whatsapp"></i> Generar reporte
+                    </a>
+                </div>
+            </div>
+
         </div>
     </section>
 
@@ -2318,7 +2032,7 @@
     <section class="contact" id="contact">
         <div class="container contact-grid">
             <div class="contact-info">
-                <h3>Hablemos de <span>tu proyecto</span></h3>
+                <h3>Tu próximo paso <span>comienza aquí</span></h3>
                 <p>
                     Estamos listos para escucharte y ofrecerte la mejor solución. Contáctanos por cualquiera de nuestros canales.
                 </p>
@@ -2355,22 +2069,17 @@
                 <input type="email" id="email" placeholder="Correo electrónico" required />
                 <input type="tel" id="telefono" placeholder="Teléfono de contacto" />
 
-                <div class="checkbox-group">
-                    <label>
-                        <input type="checkbox" name="servicio" value="Transportes" />
-                        Transportes
-                    </label>
-                    <label>
-                        <input type="checkbox" name="servicio" value="Desarrollo de software" />
-                        Desarrollo de software
-                    </label>
-                    <label>
-                        <input type="checkbox" name="servicio" value="Suministros de papelería y oficina" />
-                        Suministros de papelería y oficina
-                    </label>
-                </div>
+                <select id="servicio" name="servicio">
+                    <option value="">Selecciona un servicio de interés</option>
+                    <option value="Transportes">Transportes</option>
+                    <option value="Desarrollo de software">Desarrollo de software</option>
+                    <option value="Suministros de papelería y oficina">Suministros de papelería y oficina</option>
+                    <option value="Proyectos">Proyectos</option>
+                    <option value="Omitir">Omitir</option>
+                </select>
 
                 <textarea id="mensaje" placeholder="Cuéntanos cómo podemos ayudarte..."></textarea>
+
                 <button type="submit" class="btn-primary">
                     <i class="fas fa-paper-plane"></i> Enviar mensaje
                 </button>
@@ -2378,7 +2087,7 @@
         </div>
     </section>
 
-       <!-- ============================================
+    <!-- ============================================
     FOOTER
     ============================================ -->
     <footer>
@@ -2388,9 +2097,10 @@
                     <div class="logo">
                         <img src="img-logos/logo_azul_alargado_leyenda.png" alt="EmilioColor - Grupo Comercial" style="height:45px; width:auto;" />
                     </div>
+                    <br>
                     <p>Grupo comercial comprometido con la excelencia en transporte, software y papelería.</p>
+                    <p><strong>Únicas redes oficiales: WhatsApp, Instagram y Correo Electrónico</strong></p>
                     <div class="footer-socials">
-                        <a href="https://www.facebook.com/people/Inkspire-EmilioColor/pfbid0xr8rANSrfc6dYWJLWFZYb9mKNLc6d8P66f6pSeQGzksXCWEfps2AsQY22WWnJruyl/" aria-label="Facebook de EmilioColor"><i class="fab fa-facebook-f"></i></a>
                         <a href="https://www.instagram.com/emiliocolorcom/" aria-label="Instagram de EmilioColor"><i class="fab fa-instagram"></i></a>
                     </div>
                 </div>
@@ -2400,7 +2110,6 @@
                     <a href="#inversionistas">Inversionistas</a>
                     <a href="#ecosystem">Marcas especializadas</a>
                     <a href="#valor">Valor percibido</a>
-                    <a href="#faq">Preguntas frecuentes</a>
                     <a href="#info-adicional">Información Adicional</a>
                     <a href="#contact">Contacto</a>
                     <a href="https://proyectos.emiliocolor.com" target="_blank" rel="noopener">Proyectos</a>
@@ -2429,7 +2138,7 @@
     </footer>
 
     <!-- ============================================
-    BOTONES FLOTANTES (WhatsApp y Correo)
+    BOTONES FLOTANTES
     ============================================ -->
     <div class="floating-buttons">
         <a href="https://wa.me/525655333139?text=Hola%2C%20me%20comunico%20desde%20el%20sitio%20web%20de%20EmilioColor%20para%20solicitar%20informaci%C3%B3n." 
@@ -2440,6 +2149,7 @@
             <span class="tooltip">WhatsApp</span>
         </a>
         <a href="mailto:contacto@emiliocolor.com?subject=Contacto%20desde%20el%20sitio%20web&body=Hola%2C%20me%20gustar%C3%ADa%20obtener%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20servicios." 
+           id="emailBtn"
            class="floating-btn email" 
            aria-label="Enviar correo electrónico">
             <i class="fas fa-envelope"></i>
@@ -2451,16 +2161,9 @@
     JAVASCRIPT
     ============================================ -->
     <script>
-    /* ============================================================
-       EmilioColor · JavaScript principal
-       Cada módulo se inicializa de forma independiente y protegido:
-       si uno falla (p. ej. localStorage bloqueado), los demás
-       siguen funcionando con normalidad.
-       ============================================================ */
     (function () {
         'use strict';
 
-        /* ---------- Utilidades ---------- */
         var storage = {
             get: function (clave) {
                 try { return window.localStorage.getItem(clave); }
@@ -2542,7 +2245,7 @@
             });
         });
 
-        /* ---------- 4. Formulario → WhatsApp ---------- */
+        /* ---------- 4. Formulario → WhatsApp (con select) ---------- */
         ejecutar('formulario', function () {
             var contactForm = document.getElementById('contactForm');
             if (!contactForm) return;
@@ -2554,29 +2257,26 @@
                 var email = (document.getElementById('email') || {}).value || '';
                 var telefono = (document.getElementById('telefono') || {}).value || '';
                 var mensaje = (document.getElementById('mensaje') || {}).value || '';
+                var servicio = (document.getElementById('servicio') || {}).value || '';
 
                 nombre = nombre.trim();
                 email = email.trim();
                 telefono = telefono.trim();
                 mensaje = mensaje.trim();
 
-                var servicios = [];
-                contactForm.querySelectorAll('input[name="servicio"]:checked').forEach(function (cb) {
-                    servicios.push(cb.value);
-                });
-                var serviciosTexto = servicios.length ? servicios.join(', ') : 'No especificado';
-
                 if (!nombre || !email || !mensaje) {
                     alert('Por favor, completa los campos obligatorios (Nombre, Correo y Mensaje).');
                     return;
                 }
+
+                var servicioTexto = servicio && servicio !== 'Omitir' ? servicio : 'No especificado';
 
                 var texto =
                     'Hola, me comunico desde el sitio web de EmilioColor.\n' +
                     'Mi nombre es: ' + nombre + '\n' +
                     'Correo: ' + email + '\n' +
                     'Teléfono: ' + (telefono || 'No proporcionado') + '\n' +
-                    'Servicios de interés: ' + serviciosTexto + '\n' +
+                    'Servicio de interés: ' + servicioTexto + '\n' +
                     'Mensaje: ' + mensaje;
 
                 var url = 'https://wa.me/525655333139?text=' + encodeURIComponent(texto);
@@ -2602,86 +2302,36 @@
             }
         });
 
-        /* ---------- 6. Preguntas frecuentes (acordeón) ---------- */
-        ejecutar('faq', function () {
-            var items = document.querySelectorAll('.faq-item');
-            if (!items.length) return;
+        /* ---------- 6. Botón de correo inteligente (móvil = app / escritorio = Gmail) ---------- */
+        ejecutar('email-inteligente', function () {
+            var emailBtn = document.getElementById('emailBtn');
+            if (!emailBtn) return;
 
-            var CERRAR_HERMANOS = true; // true = solo una respuesta abierta por tarjeta
+            var esMovil = /Android|iPhone|iPad|iPod|Mobile|Windows Phone|BlackBerry|Opera Mini|IEMobile/i.test(navigator.userAgent) ||
+                          (navigator.maxTouchPoints && navigator.maxTouchPoints > 0 && /Macintosh/.test(navigator.userAgent));
 
-            function cerrarItem(item) {
-                var answer = item.querySelector('.faq-answer');
-                var btn = item.querySelector('.faq-question');
-                item.classList.remove('open');
-                if (answer) answer.style.maxHeight = '0px';
-                if (btn) btn.setAttribute('aria-expanded', 'false');
+            if (esMovil) {
+                // En móvil se deja el mailto: para abrir la app de correo
+                emailBtn.setAttribute('href',
+                    'mailto:contacto@emiliocolor.com' +
+                    '?subject=' + encodeURIComponent('Contacto desde el sitio web') +
+                    '&body=' + encodeURIComponent('Hola, me gustaría obtener más información sobre sus servicios.')
+                );
+            } else {
+                // En computadora se abre Gmail web
+                emailBtn.setAttribute('href',
+                    'https://mail.google.com/mail/?view=cm&fs=1' +
+                    '&to=' + encodeURIComponent('contacto@emiliocolor.com') +
+                    '&su=' + encodeURIComponent('Contacto desde el sitio web') +
+                    '&body=' + encodeURIComponent('Hola, me gustaría obtener más información sobre sus servicios.')
+                );
+                emailBtn.setAttribute('target', '_blank');
+                emailBtn.setAttribute('rel', 'noopener noreferrer');
             }
-
-            function abrirItem(item) {
-                var answer = item.querySelector('.faq-answer');
-                var btn = item.querySelector('.faq-question');
-                if (!answer) return;
-                item.classList.add('open');
-                answer.style.maxHeight = answer.scrollHeight + 'px';
-                if (btn) btn.setAttribute('aria-expanded', 'true');
-            }
-
-            items.forEach(function (item) {
-                var btn = item.querySelector('.faq-question');
-                if (!btn) return;
-
-                btn.addEventListener('click', function () {
-                    var estaAbierto = item.classList.contains('open');
-
-                    if (CERRAR_HERMANOS) {
-                        var tarjeta = item.closest('.faq-brand');
-                        if (tarjeta) {
-                            tarjeta.querySelectorAll('.faq-item.open').forEach(function (otro) {
-                                if (otro !== item) cerrarItem(otro);
-                            });
-                        }
-                    }
-
-                    if (estaAbierto) {
-                        cerrarItem(item);
-                    } else {
-                        abrirItem(item);
-                    }
-                });
-            });
-
-            /* Recalcular alturas al redimensionar (con debounce) */
-            var temporizador;
-            window.addEventListener('resize', function () {
-                clearTimeout(temporizador);
-                temporizador = setTimeout(function () {
-                    document.querySelectorAll('.faq-item.open .faq-answer').forEach(function (answer) {
-                        answer.style.maxHeight = answer.scrollHeight + 'px';
-                    });
-                }, 150);
-            });
-
-            /* Recalcular cuando terminen de cargar las fuentes web */
-            if (document.fonts && document.fonts.ready) {
-                document.fonts.ready.then(function () {
-                    document.querySelectorAll('.faq-item.open .faq-answer').forEach(function (answer) {
-                        answer.style.maxHeight = answer.scrollHeight + 'px';
-                    });
-                });
-            }
-        });
-
-        /* ---------- 7. Botones "Ver noticia" (simulación) ---------- */
-        ejecutar('btn-ver', function () {
-            document.querySelectorAll('.btn-ver').forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    alert('Redirigiendo a la noticia completa (simulación).');
-                });
-            });
         });
 
         if (window.console && console.log) {
-            console.log('EmilioColor - Grupo Comercial | SEO y UX mejorados');
+            console.log('EmilioColor - Grupo Comercial');
         }
     })();
     </script>
